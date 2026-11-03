@@ -21,9 +21,9 @@ let simple_testbench (sim : Harness.Sim.t) =
     cycle ()
   in
   (* Reset the design *)
-  inputs.clear := Bits.vdd;
+  inputs.clocking.clear := Bits.vdd;
   cycle ();
-  inputs.clear := Bits.gnd;
+  inputs.clocking.clear := Bits.gnd;
   cycle ();
   (* Pulse the start signal *)
   inputs.start := Bits.vdd;
@@ -86,8 +86,8 @@ let%expect_test "Simple test with printing waveforms directly" =
              signals in the design. *)
         ~signals_width:30
         ~display_width:92
-        ~wave_width:1
-        (* [wave_width] configures how many chars wide each clock cycle is *)
+        ~wave_scale:1
+        (* [wave_scale] configures how many chars wide each clock cycle is *)
         waves)
     simple_testbench;
   [%expect
@@ -96,7 +96,7 @@ let%expect_test "Simple test with printing waveforms directly" =
     ┌Signals─────────────────────┐┌Waves───────────────────────────────────────────────────────┐
     │range_finder$i$clear        ││────┐                                                       │
     │                            ││    └───────────────────────────────────────────────────────│
-    │range_finder$i$clock        ││┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ │
+    │range_finder$i$clock        ││──┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ │
     │                            ││  └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─│
     │                            ││────────────┬───────┬───────┬───────┬───────────────────────│
     │range_finder$i$data_in      ││ 0          │16     │67     │150    │4                      │

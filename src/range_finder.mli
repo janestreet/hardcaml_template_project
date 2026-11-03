@@ -10,8 +10,7 @@ val num_bits : int
     be specified in the interface. *)
 module I : sig
   type 'a t =
-    { clock : 'a
-    ; clear : 'a
+    { clocking : 'a Clocking.t
     ; start : 'a
     ; finish : 'a
     ; data_in : 'a

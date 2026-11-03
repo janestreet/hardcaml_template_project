@@ -2,4 +2,4 @@
  (name hardcaml_demo_project)
  (libraries core hardcaml)
  (preprocess
-  (pps ppx_hardcaml ppx_jane)))
+  (pps ppx_hardcaml ppx_jane -compare-require-explicit-locality)))

@@ -1,8 +1,8 @@
 (executables
  (modes byte exe)
  (names generate)
- (libraries core.command core_unix.command_unix core hardcaml
-   hardcaml_demo_project jane_rope)
+ (libraries core_unix.command_unix core hardcaml hardcaml_demo_project
+   jane_rope)
  (preprocess
-  (pps ppx_jane))
+  (pps ppx_jane -compare-require-explicit-locality))
  (promote))

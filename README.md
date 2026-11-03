@@ -1,5 +1,4 @@
-"Hardcaml Template Project"
-===========================
+# Hardcaml Template Project
 
 
 This repository provides a simple starter template for getting started with Hardcaml, including:

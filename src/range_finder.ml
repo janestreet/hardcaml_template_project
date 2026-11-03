@@ -13,8 +13,7 @@ let num_bits = 16
    interface. *)
 module I = struct
   type 'a t =
-    { clock : 'a
-    ; clear : 'a
+    { clocking : 'a Clocking.t
     ; start : 'a
     ; finish : 'a
     ; data_in : 'a [@bits num_bits]
@@ -39,9 +38,8 @@ module States = struct
   [@@deriving sexp_of, compare ~localize, enumerate]
 end
 
-let create scope ({ clock; clear; start; finish; data_in; data_in_valid } : _ I.t) : _ O.t
-  =
-  let spec = Reg_spec.create ~clock ~clear () in
+let create scope ({ clocking; start; finish; data_in; data_in_valid } : _ I.t) : _ O.t =
+  let spec = Clocking.to_spec clocking in
   let open Always in
   let sm =
     (* Note that the state machine defaults to initializing to the first state *)
